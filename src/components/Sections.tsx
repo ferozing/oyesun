@@ -12,10 +12,24 @@ const raw: [string, string][] = [
 ];
 const palette = [["#FFC94A", "#14100C"], ["#2A2219", "#FFF4E2"], ["#FF8A3D", "#14100C"], ["#FFF4E2", "#14100C"]];
 
+const heroDots = [
+  "left-2 top-[13%] size-1 opacity-55 lg:left-[2.5%] lg:top-[30%] xl:left-[7%]",
+  "right-3 top-[10%] size-[5px] opacity-70 lg:right-[43%] lg:top-[17%]",
+  "left-[67%] top-[20%] size-[6px] opacity-80 lg:left-[37%] lg:top-[31%]",
+  "right-[16%] top-[24%] size-[3px] opacity-55 lg:right-[3.5%] lg:top-[48%] xl:right-[11%]",
+  "right-2 top-[35%] size-1 opacity-70 lg:right-[6%] lg:top-[73%]",
+  "left-2 top-[43%] size-[5px] opacity-65 lg:left-[48%] lg:top-[52%]",
+  "left-3 top-[49%] size-[3px] opacity-55 lg:left-[55%] lg:top-[77%]",
+  "right-2 top-[52%] size-[5px] opacity-65 lg:right-[79%] lg:top-[15%]",
+];
+
 export function Hero() {
   return (
     <section className="relative overflow-hidden px-[clamp(20px,4.5vw,64px)] pb-[clamp(64px,8vw,110px)]">
       <div aria-hidden="true" className="sun-drift pointer-events-none absolute top-[320px] left-1/2 -ml-[550px] h-[1100px] w-[1100px] rounded-full opacity-55" style={{ background: "radial-gradient(circle at 50% 50%, #FFC94A 0%, #FF8A3D 34%, rgba(255,106,61,0.22) 52%, rgba(20,16,12,0) 70%)" }} />
+      <div aria-hidden="true" className="hero-dots pointer-events-none absolute inset-0">
+        {heroDots.map((dot) => <span key={dot} className={`absolute rounded-full bg-sun ${dot}`} />)}
+      </div>
       <div className="relative mx-auto max-w-[1240px]">
         <nav aria-label="Main" className="flex flex-wrap items-center justify-between gap-3 py-6">
           <Link href="#top" className="flex min-h-11 items-center gap-2.5 text-cream no-underline">
