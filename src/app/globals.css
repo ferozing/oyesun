@@ -33,12 +33,12 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   outline-offset: 3px;
 }
 
-/* Hero sun gently rising and setting (design: top 320px +/- 30px). */
+/* A gentle vertical drift for the background glow. */
 @keyframes sun-drift {
-  from { transform: translateY(-30px); }
-  to { transform: translateY(30px); }
+  from { transform: translateY(-18px); }
+  to { transform: translateY(18px); }
 }
-.sun-drift { animation: sun-drift 11.3s ease-in-out infinite alternate; }
+.sun-drift { animation: sun-drift 22.6s ease-in-out infinite alternate; }
 
 /* Language marquee, scrolling forever. The list is doubled, so -50% loops seamlessly. */
 @keyframes marquee {
