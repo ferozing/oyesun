@@ -32,7 +32,6 @@ export function Hero() {
 
         <div id="top" className="flex flex-wrap items-center gap-[clamp(40px,6vw,80px)] pt-[clamp(32px,6vw,80px)]">
           <div className="flex min-w-0 flex-[1_1_460px] flex-col gap-[26px]">
-            <SunLogo size={96} />
             <span className="inline-flex items-center gap-2 self-start rounded-full border border-line-2 bg-[rgba(255,201,74,0.06)] px-3.5 py-2 text-[14px] font-semibold text-sun">
               <span className="inline-block h-2 w-2 rounded-full bg-sun" />Invite only · Letting people in a few at a time
             </span>
