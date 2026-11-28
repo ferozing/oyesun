@@ -67,29 +67,29 @@ export function ReserveForm({ id, variant }: { id: string; variant: "hero" | "ct
     <div className={hero ? "flex flex-col gap-2" : "flex w-full max-w-[520px] flex-col gap-2"}>
       <form
         onSubmit={submit}
-        className={hero
-          ? "flex flex-wrap gap-2 rounded-full border border-line bg-ember p-1.5"
-          : "flex w-full flex-wrap gap-2 rounded-full bg-cream p-1.5"}
+        className={`flex w-full flex-col gap-2 rounded-[22px] p-1.5 sm:flex-row sm:items-center sm:rounded-full ${hero ? "border border-line bg-ember" : "bg-cream"}`}
       >
         <label htmlFor={id} className={srOnly}>Pick a username</label>
-        <span className={`self-center text-[16px] font-bold ${hero ? "pl-4 text-faint" : "pl-[18px] text-[#8C7A5E]"}`}>@</span>
-        <input
-          id={id}
-          type="text"
-          value={value}
-          onChange={(e) => { setValue(e.target.value); setError(null); }}
-          placeholder="pick a username"
-          autoComplete="off"
-          autoCapitalize="none"
-          spellCheck={false}
-          maxLength={21}
-          aria-describedby={error ? `${id}-error` : undefined}
-          className={`min-w-0 flex-[1_1_180px] border-0 bg-transparent px-1.5 py-3 text-[16px] outline-none focus-visible:outline-none ${hero ? "text-cream placeholder:text-faint" : "text-night placeholder:text-[#8C7A5E]"}`}
-        />
+        <div className={`flex min-w-0 flex-1 items-center rounded-full focus-within:ring-2 ${hero ? "focus-within:ring-sun" : "focus-within:ring-night"}`}>
+          <span aria-hidden="true" className={`shrink-0 pl-4 text-[16px] font-bold ${hero ? "text-faint" : "text-[#8C7A5E]"}`}>@</span>
+          <input
+            id={id}
+            type="text"
+            value={value}
+            onChange={(e) => { setValue(e.target.value); setError(null); }}
+            placeholder="pick a username"
+            autoComplete="off"
+            autoCapitalize="none"
+            spellCheck={false}
+            maxLength={21}
+            aria-describedby={error ? `${id}-error` : undefined}
+            className={`w-full min-w-0 border-0 bg-transparent py-3 pr-3.5 pl-1.5 text-[16px] outline-none focus-visible:outline-none ${hero ? "text-cream placeholder:text-faint" : "text-night placeholder:text-[#8C7A5E]"}`}
+          />
+        </div>
         <button
           type="submit"
           disabled={busy}
-          className={`flex-none cursor-pointer rounded-full border-0 px-6 py-3.5 text-[16px] font-extrabold disabled:opacity-70 ${hero ? "bg-sun text-night" : "bg-night text-sun"}`}
+          className={`min-h-11 w-full flex-none cursor-pointer rounded-full border-0 px-6 py-3.5 text-[16px] font-extrabold disabled:opacity-70 sm:w-auto ${hero ? "bg-sun text-night" : "bg-night text-sun"}`}
         >
           {busy ? "Reserving..." : "Reserve my spot"}
         </button>
@@ -118,8 +118,8 @@ export function HeroJoined() {
   return (
     <div className="flex flex-col gap-3.5 rounded-[26px] border border-sun bg-ember px-[22px] py-5">
       <div className="flex items-center gap-3 font-bold">
-        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#FFC94A" /><path d="M6 10.5l2.6 2.6L14 7.6" fill="none" stroke="#14100C" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-        Spot reserved, @{reserved}.
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" className="shrink-0"><circle cx="10" cy="10" r="9" fill="#FFC94A" /><path d="M6 10.5l2.6 2.6L14 7.6" fill="none" stroke="#14100C" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        <span className="min-w-0 wrap-anywhere">Spot reserved, @{reserved}.</span>
       </div>
       {reserved ? <CheckSpot auto={reserved} /> : null}
       <span className="text-[14px] leading-[1.5] text-muted">Come back anytime and type your username to check if you&apos;re in.</span>
@@ -127,19 +127,19 @@ export function HeroJoined() {
         <span className="text-[14px] font-bold text-sun">Done. One message when you&apos;re in, then we forget it.</span>
       ) : (
         <>
-          <form onSubmit={submit} className="flex flex-wrap gap-2 rounded-full border border-line bg-night p-[5px]">
+          <form onSubmit={submit} className="flex flex-col gap-2 rounded-[22px] border border-line bg-night p-[5px] sm:flex-row sm:items-center sm:rounded-full">
             <label htmlFor="hero-notify" className={srOnly}>Email or WhatsApp, optional</label>
             <input
               id="hero-notify"
               type="text"
               value={contact}
               onChange={(e) => { setContact(e.target.value); setError(null); }}
-              placeholder="Email or WhatsApp (optional)"
+              placeholder="Email or WhatsApp"
               autoComplete="off"
               maxLength={120}
-              className="min-w-0 flex-[1_1_180px] border-0 bg-transparent px-3.5 py-2.5 text-[15px] text-cream outline-none placeholder:text-faint focus-visible:outline-none"
+              className="w-full min-w-0 flex-1 rounded-full border-0 bg-transparent px-3.5 py-2.5 text-[16px] text-cream placeholder:text-faint focus-visible:outline-offset-0"
             />
-            <button type="submit" disabled={busy} className="flex-none cursor-pointer rounded-full border-[1.5px] border-sun bg-transparent px-[18px] py-2.5 text-[14px] font-extrabold text-sun disabled:opacity-70">
+            <button type="submit" disabled={busy} className="min-h-11 w-full flex-none cursor-pointer rounded-full border-[1.5px] border-sun bg-transparent px-[18px] py-2.5 text-[14px] font-extrabold text-sun disabled:opacity-70 sm:w-auto">
               {busy ? "Saving..." : "Notify me"}
             </button>
           </form>

@@ -104,8 +104,8 @@ export function LineStatus({ spot, onSpot }: { spot: Spot; onSpot: (s: Spot) => 
   return (
     <>
       <div className="flex flex-wrap items-end justify-between gap-2.5">
-        <div className="flex flex-col gap-1">
-          <span className="text-[13px] font-extrabold uppercase tracking-[0.06em] text-brown">@{spot.username} · your spot</span>
+        <div className="flex min-w-0 flex-col gap-1">
+          <span className="wrap-anywhere text-[13px] font-extrabold uppercase tracking-[0.06em] text-brown">@{spot.username} · your spot</span>
           <span className="font-display text-[64px] leading-[0.9] font-extrabold tracking-[-0.05em]" aria-live="polite">#{fmt(displayed)}</span>
         </div>
         {jump ? (

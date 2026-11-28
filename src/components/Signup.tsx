@@ -86,16 +86,16 @@ export function Signup({ initialUsername = "" }: { initialUsername?: string }) {
 
       {step.phase === "new" ? (
         <Card>
-          <span className="text-[13px] font-extrabold uppercase tracking-[0.06em] text-brown">@{step.username}</span>
+          <span className="wrap-anywhere text-[13px] font-extrabold uppercase tracking-[0.06em] text-brown">@{step.username}</span>
           <span className={h1}>Not in line yet.</span>
           <p className="text-[15px] leading-[1.55] text-brown">
             Reserve this username to join the waitlist. Once approved, you can create your account.
           </p>
-          <div className="flex flex-wrap items-center gap-3">
-            <button type="button" onClick={() => reserve(step.username)} disabled={busy} className="cursor-pointer rounded-full border-0 bg-night px-6 py-3.5 text-[16px] font-extrabold text-sun disabled:opacity-70">
-              {busy ? "Reserving..." : "Reserve @" + step.username}
+          <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+            <button type="button" onClick={() => reserve(step.username)} disabled={busy} className="min-h-11 w-full cursor-pointer rounded-full border-0 bg-night px-6 py-3.5 text-[16px] font-extrabold text-sun disabled:opacity-70 sm:w-auto">
+              {busy ? "Reserving..." : "Reserve username"}
             </button>
-            <button type="button" onClick={() => { setError(null); setStep({ phase: "ask" }); }} disabled={busy} className="cursor-pointer border-0 bg-transparent p-2 text-[15px] font-bold text-brown underline disabled:opacity-70">
+            <button type="button" onClick={() => { setError(null); setStep({ phase: "ask" }); }} disabled={busy} className="min-h-11 cursor-pointer border-0 bg-transparent p-2 text-[15px] font-bold text-brown underline disabled:opacity-70">
               Different username
             </button>
           </div>
@@ -104,7 +104,7 @@ export function Signup({ initialUsername = "" }: { initialUsername?: string }) {
             <p className="text-[14px] leading-[1.55] text-brown">
               When you create your account, you&apos;ll set a password and confirm you&apos;re 18 or older. Sharing your gender is optional.
             </p>
-            <button type="button" onClick={() => openInviteSignup(step.username)} disabled={busy} className="cursor-pointer self-start border-0 bg-transparent py-1 text-[15px] font-bold text-brown underline disabled:opacity-70">
+            <button type="button" onClick={() => openInviteSignup(step.username)} disabled={busy} className="min-h-11 cursor-pointer self-start border-0 bg-transparent py-1 text-[15px] font-bold text-brown underline disabled:opacity-70">
               I have an invite code
             </button>
           </div>
@@ -134,7 +134,7 @@ export function Signup({ initialUsername = "" }: { initialUsername?: string }) {
 
       {step.phase === "claimed" ? (
         <Card>
-          <span className="text-[13px] font-extrabold uppercase tracking-[0.06em] text-brown">@{step.username}</span>
+          <span className="wrap-anywhere text-[13px] font-extrabold uppercase tracking-[0.06em] text-brown">@{step.username}</span>
           <span className={h1}>You&apos;re already set up.</span>
           <p className="text-[15px] leading-[1.55] text-brown">This username has an account. Log in and pick up where you left off.</p>
           <Link href={`/login?u=${encodeURIComponent(step.username)}`} className="self-start rounded-full bg-night px-6 py-3.5 text-[16px] font-extrabold text-sun no-underline">
@@ -177,24 +177,26 @@ function Ask({ name, setName, busy, error, onSubmit, onCode }: {
       </div>
       <form
         onSubmit={(e) => { e.preventDefault(); if (!busy) onSubmit(); }}
-        className="flex flex-wrap gap-2 rounded-full border border-line bg-ember p-1.5"
+        className="flex flex-col gap-2 rounded-[22px] border border-line bg-ember p-1.5 sm:flex-row sm:items-center sm:rounded-full"
       >
         <label htmlFor="signup-user" className={srOnly}>Your username</label>
-        <span className="self-center pl-4 text-[16px] font-bold text-faint">@</span>
-        <input
-          id="signup-user"
-          type="text"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          placeholder="your username"
-          autoComplete="username"
-          autoCapitalize="none"
-          autoFocus
-          spellCheck={false}
-          maxLength={21}
-          className="min-w-0 flex-[1_1_180px] border-0 bg-transparent px-1.5 py-3 text-[16px] text-cream outline-none placeholder:text-faint focus-visible:outline-none"
-        />
-        <button type="submit" disabled={busy} className={`flex-none ${primary}`}>
+        <div className="flex min-w-0 flex-1 items-center rounded-full focus-within:ring-2 focus-within:ring-sun">
+          <span aria-hidden="true" className="shrink-0 pl-4 text-[16px] font-bold text-faint">@</span>
+          <input
+            id="signup-user"
+            type="text"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="your username"
+            autoComplete="username"
+            autoCapitalize="none"
+            autoFocus
+            spellCheck={false}
+            maxLength={21}
+            className="w-full min-w-0 border-0 bg-transparent py-3 pr-3.5 pl-1.5 text-[16px] text-cream outline-none placeholder:text-faint focus-visible:outline-none"
+          />
+        </div>
+        <button type="submit" disabled={busy} className={`w-full flex-none sm:w-auto ${primary}`}>
           {busy ? "Checking..." : "Continue"}
         </button>
       </form>
@@ -237,7 +239,7 @@ function Approved({ username }: { username: string }) {
 
   return (
     <Card>
-      <span className="text-[13px] font-extrabold uppercase tracking-[0.06em] text-brown">@{username} · you&apos;re through</span>
+      <span className="wrap-anywhere text-[13px] font-extrabold uppercase tracking-[0.06em] text-brown">@{username} · you&apos;re through</span>
       <span className={h1}>You&apos;re in.</span>
       <p className="text-[15px] leading-[1.55] text-brown">Set a password and confirm you&apos;re 18 or older to finish signup.</p>
 
@@ -250,10 +252,10 @@ function Approved({ username }: { username: string }) {
               type={show ? "text" : "password"}
               value={password}
               onChange={(e) => { setPassword(e.target.value); setError(null); }}
-              placeholder="at least 8 characters"
+              placeholder="8+ characters"
               autoComplete="new-password"
               autoFocus
-              className={input}
+              className={`${input} min-w-0 flex-1`}
             />
             <button type="button" onClick={() => setShow(!show)} className="flex-none cursor-pointer rounded-[16px] border-[1.5px] border-line bg-ember px-4 text-[14px] font-bold text-muted">
               {show ? "Hide" : "Show"}
@@ -269,7 +271,7 @@ function Approved({ username }: { username: string }) {
             type="email"
             value={email}
             onChange={(e) => { setEmail(e.target.value); setError(null); }}
-            placeholder="only used to reset a lost password"
+            placeholder="you@example.com"
             autoComplete="email"
             className={input}
           />
@@ -281,7 +283,7 @@ function Approved({ username }: { username: string }) {
           </span>
         </div>
 
-        <button type="submit" disabled={busy} className={`mt-1 self-start ${primary}`}>
+        <button type="submit" disabled={busy} className={`mt-1 w-full sm:w-auto sm:self-start ${primary}`}>
           {busy ? "Setting up..." : "Create account"}
         </button>
         {error ? <Err>{error}</Err> : null}
@@ -338,7 +340,7 @@ function WithCode({ initialUsername, onBack }: { initialUsername: string; onBack
         </div>
         <div className="flex flex-col gap-1.5">
           <label htmlFor="code-pass" className="pl-1 text-[14px] font-bold text-muted">Password</label>
-          <input id="code-pass" type="password" value={password} onChange={(e) => { setPassword(e.target.value); setError(null); }} placeholder="at least 8 characters" autoComplete="new-password" className={input} />
+          <input id="code-pass" type="password" value={password} onChange={(e) => { setPassword(e.target.value); setError(null); }} placeholder="8+ characters" autoComplete="new-password" className={input} />
         </div>
         <div className="flex flex-col gap-1.5">
           <label htmlFor="code-code" className="pl-1 text-[14px] font-bold text-muted">Invite code</label>
@@ -347,9 +349,10 @@ function WithCode({ initialUsername, onBack }: { initialUsername: string; onBack
         <SignupProfileFields labelClass="text-muted" />
         <div className="flex flex-col gap-1.5">
           <label htmlFor="code-email" className="pl-1 text-[14px] font-bold text-muted">Recovery email (optional)</label>
-          <input id="code-email" type="email" value={email} onChange={(e) => { setEmail(e.target.value); setError(null); }} placeholder="only used to reset a lost password" autoComplete="email" className={input} />
+          <input id="code-email" type="email" value={email} onChange={(e) => { setEmail(e.target.value); setError(null); }} placeholder="you@example.com" autoComplete="email" className={input} aria-describedby="code-email-hint" />
+          <span id="code-email-hint" className="pl-1 text-[13px] text-muted">Used only to reset your password.</span>
         </div>
-        <button type="submit" disabled={busy} className={`mt-1 self-start ${primary}`}>
+        <button type="submit" disabled={busy} className={`mt-1 w-full sm:w-auto sm:self-start ${primary}`}>
           {busy ? "Setting up..." : "Create account"}
         </button>
         {error ? <p role="alert" className="px-1 text-[14px] font-semibold text-orange">{error}</p> : null}
@@ -371,18 +374,23 @@ function SignupProfileFields({ labelClass }: { labelClass: string }) {
         <label htmlFor={genderId} className={`pl-1 text-[14px] font-bold ${labelClass}`}>
           Gender (optional)
         </label>
-        <select
-          id={genderId}
-          name="gender"
-          aria-describedby={`${genderId}-hint`}
-          defaultValue=""
-          className={`${input} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sun`}
-        >
-          <option value="">Select if you&apos;d like</option>
-          {Object.entries(signupGenders).map(([value, label]) => (
-            <option key={value} value={value}>{label}</option>
-          ))}
-        </select>
+        <div className="relative">
+          <select
+            id={genderId}
+            name="gender"
+            aria-describedby={`${genderId}-hint`}
+            defaultValue=""
+            className={`${input} min-h-12 appearance-none pr-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sun`}
+          >
+            <option value="">Select if you&apos;d like</option>
+            {Object.entries(signupGenders).map(([value, label]) => (
+              <option key={value} value={value}>{label}</option>
+            ))}
+          </select>
+          <svg aria-hidden="true" viewBox="0 0 16 16" className="pointer-events-none absolute inset-y-0 right-4 my-auto size-4 text-muted" fill="none">
+            <path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </div>
         <span id={`${genderId}-hint`} className={`pl-1 text-[13px] ${labelClass}`}>
           Helps us understand who&apos;s joining the beta.
         </span>
@@ -392,7 +400,7 @@ function SignupProfileFields({ labelClass }: { labelClass: string }) {
 }
 
 function Card({ children }: { children: React.ReactNode }) {
-  return <div className="flex flex-col gap-3 rounded-[28px] bg-cream p-[clamp(22px,4vw,32px)] text-night">{children}</div>;
+  return <div className="flex min-w-0 flex-col gap-3 rounded-[28px] bg-cream p-[clamp(22px,4vw,32px)] text-night">{children}</div>;
 }
 
 function Err({ children }: { children: React.ReactNode }) {

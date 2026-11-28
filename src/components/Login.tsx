@@ -67,14 +67,14 @@ export function Login({ initialUsername = "" }: { initialUsername?: string }) {
               placeholder="your password"
               autoComplete="current-password"
               autoFocus={Boolean(initialUsername)}
-              className={input}
+              className={`${input} min-w-0 flex-1`}
             />
             <button type="button" onClick={() => setShow(!show)} className="flex-none cursor-pointer rounded-[16px] border-[1.5px] border-line bg-ember px-4 text-[14px] font-bold text-muted">
               {show ? "Hide" : "Show"}
             </button>
           </div>
         </div>
-        <button type="submit" disabled={busy} className="mt-1 cursor-pointer self-start rounded-full border-0 bg-sun px-6 py-3.5 text-[16px] font-extrabold text-night disabled:opacity-70">
+        <button type="submit" disabled={busy} className="mt-1 w-full cursor-pointer rounded-full border-0 bg-sun px-6 py-3.5 text-[16px] font-extrabold text-night disabled:opacity-70 sm:w-auto sm:self-start">
           {busy ? "Opening..." : "Open Oyesun"}
         </button>
         {error ? <p role="alert" className="px-1 text-[14px] font-semibold text-orange">{error}</p> : null}
