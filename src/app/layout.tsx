@@ -1,18 +1,20 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Manrope } from "next/font/google";
+import { site } from "@/lib/site";
 import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"], axes: ["opsz"], display: "swap" });
 const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"], display: "swap" });
 
-const description = "Someone who actually listens. In Hinglish, Telugu, Tamil, or however you talk at 2 am. Invite only, just a username.";
+const title = `${site.name} · Multilingual AI Companion`;
+const description = "Talk things through in Hinglish, Telugu, Tamil, Hindi, Kannada, or English with OyeSun. Reserve a username to join the beta waitlist.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://oyesun.fimolabs.com"),
-  title: { default: "Oyesun · Someone who actually listens", template: "%s · Oyesun" },
+  metadataBase: new URL(site.url),
+  title: { default: title, template: `%s · ${site.name}` },
   description,
-  openGraph: { title: "Oyesun · Oye, sun.", description, url: "/", siteName: "Oyesun", type: "website", locale: "en_IN" },
-  twitter: { card: "summary_large_image", title: "Oyesun · Oye, sun.", description },
+  openGraph: { title, description, url: site.url, siteName: site.name, type: "website", locale: "en_IN" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export const viewport: Viewport = { themeColor: "#14100C" };

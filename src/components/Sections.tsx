@@ -50,7 +50,7 @@ export function Hero() {
               <span className="inline-block h-2 w-2 rounded-full bg-sun" />Invite only · Letting people in a few at a time
             </span>
             <h1 className="font-display text-[clamp(64px,10vw,156px)] leading-[0.86] font-extrabold tracking-[-0.05em]">Oye,<span className="block text-sun">sun.</span></h1>
-            <p className="max-w-[500px] text-[clamp(19px,1.7vw,23px)] leading-[1.5] text-warm">Someone who actually listens. In Hinglish, Telugu, Tamil, or however you talk at 2 am.</p>
+            <p className="max-w-[500px] text-[clamp(19px,1.7vw,23px)] leading-[1.5] text-warm">OyeSun is a multilingual AI companion. Talk in Hinglish, Telugu, Tamil, or however you speak at 2 am.</p>
             <HeroWaitlist />
           </div>
           <HeroPhone />
